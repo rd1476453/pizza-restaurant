@@ -1,0 +1,472 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary-red: #e74c3c;
+    --dark-bg: #1c1c1c;
+    --light-text: #f5f5f5;
+    --medium-text: #cccccc;
+    --accent-gold: #f1c40f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #000;
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-red);
+}
+
+.navbar nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.navbar nav ul li {
+    margin-left: 30px;
+}
+
+.navbar nav ul li a {
+    color: var(--light-text);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.navbar nav ul li a:hover {
+    color: var(--primary-red);
+}
+
+/* Hero Section */
+.hero {
+    background: url('https://img.freepik.com/free-photo/delicious-epic-food-presentation_23-2151888646.jpg') no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    padding-left: 100px;
+    position: relative;
+    margin-top: 60px; /* Adjust for fixed navbar */
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Dark overlay */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    color: var(--light-text);
+    max-width: 500px;
+}
+
+.hero-content p:first-child {
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+.hero-content h2 {
+    font-size: 64px;
+    margin-bottom: 20px;
+    color: var(--primary-red);
+}
+
+.hero-content .underline {
+    width: 100px;
+    height: 4px;
+    background-color: var(--primary-red);
+    margin-bottom: 20px;
+}
+
+.hero-content .description {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* General Section Styling */
+section {
+    padding: 80px 0;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 48px;
+    margin-bottom: 40px;
+    color: var(--primary-red);
+    position: relative;
+}
+
+section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background-color: var(--accent-gold);
+}
+
+/* About Us Section */
+.about-us {
+    background-color: var(--dark-bg);
+}
+
+.about-us .about-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    text-align: left;
+}
+
+.about-us .text-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.about-us .text-content p {
+    margin-bottom: 20px;
+    color: var(--medium-text);
+    font-size: 18px;
+}
+
+.about-us .image-content {
+    flex: 1;
+    max-width: 600px;
+    height: 400px;
+    background: url('https://img.pikbest.com/origin/09/16/80/108pIkbEsTuJN.jpg!w700wp') no-repeat center center/cover;
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Menu Section */
+.menu {
+    background-color: #222;
+}
+
+.menu-description {
+    font-size: 18px;
+    color: var(--medium-text);
+    margin-bottom: 50px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.menu-item {
+    background-color: var(--dark-bg);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.menu-item:hover {
+    transform: translateY(-10px);
+}
+
+.menu-item::before { /* Placeholder for image */
+    content: '';
+    display: block;
+    width: 100%;
+    height: 200px;
+    background: url('https://source.unsplash.com/300x200/?pizza,food') no-repeat center center/cover;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+.menu-item:nth-child(1)::before { background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyxvrNSbRDkZLuDJgEkT2bwPZWrhdDsLRAyO1m62P6xAASyQEtCMw_PNr2ZUJjA1wCNeA&usqp=CAU'); }
+.menu-item:nth-child(2)::before { background-image: url('https://thumbs.dreamstime.com/b/hot-tasty-pizza-fire-flames-dark-background-image-menu-poster-192215716.jpg'); }
+.menu-item:nth-child(3)::before { background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvwBDaOTha1Z6KPfIOPVs2LJZcu76zwYQelaSAwmZA6nC_g0HwxClaaI0qdbjVTsQovLs&usqp=CAU'); }
+.menu-item:nth-child(4)::before { background-image: url('https://thumbs.dreamstime.com/b/hot-tasty-pizza-fire-flames-dark-background-image-menu-poster-192215716.jpg'); }
+.menu-item:nth-child(5)::before { background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvwBDaOTha1Z6KPfIOPVs2LJZcu76zwYQelaSAwmZA6nC_g0HwxClaaI0qdbjVTsQovLs&usqp=CAU'); }
+.menu-item:nth-child(6)::before { background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyxvrNSbRDkZLuDJgEkT2bwPZWrhdDsLRAyO1m62P6xAASyQEtCMw_PNr2ZUJjA1wCNeA&usqp=CAU'); }
+
+
+.menu-item h3 {
+    font-size: 24px;
+    color: var(--primary-red);
+    margin-bottom: 10px;
+}
+
+.menu-item p {
+    color: var(--medium-text);
+}
+
+/* Carousel Section */
+.carousel-section {
+    background-color: var(--dark-bg);
+}
+
+.carousel {
+    position: relative;
+    width: 80%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.carousel-image {
+    width: 800px; /* Adjust as needed */
+    height: 500px; /* Adjust as needed */
+    background: url('https://img.freepik.com/premium-photo/pizza-banner-set-different-pieces-pizza-ingredients-black-stone-background-top-view-pizza-background_187166-66883.jpg') no-repeat center center/cover;
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.carousel .arrow {
+    background-color: rgba(0, 0, 0, 0.5);
+    border: none;
+    color: var(--light-text);
+    font-size: 30px;
+    padding: 15px 10px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+.carousel .arrow:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Gallery Section */
+.gallery-section {
+    background-color: #222;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.gallery-grid::before { /* Main pizza image for gallery */
+    content: '';
+    grid-column: span 2; /* Span two columns */
+    grid-row: span 2; /* Span two rows */
+    background: url('https://img.freepik.com/premium-photo/cooked-pizza-with-various-ingredients_266870-4271.jpg?semt=ais_hybrid&w=740&q=80') no-repeat center center/cover;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.gallery-grid::after { /* Placeholder for additional images */
+    content: '';
+    display: block;
+    width: 100%;
+    height: 250px;
+    background: url('https://img.freepik.com/premium-photo/pizza-banner-set-different-pieces-pizza-ingredients-black-stone-background-top-view-pizza-background_187166-66883.jpg') no-repeat center center/cover;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.gallery-grid::after:nth-of-type(2) { background-image: url('https://source.unsplash.com/250x250/?pizza-ingredients'); }
+.gallery-grid::after:nth-of-type(3) { background-image: url('https://source.unsplash.com/250x250/?pizza-making'); }
+.gallery-grid::after:nth-of-type(4) { background-image: url('https://source.unsplash.com/250x250/?drink'); }
+.gallery-grid::after:nth-of-type(5) { background-image: url('https://source.unsplash.com/250x250/?dessert'); }
+
+
+/* Find Us Section */
+.find-us {
+    background-color: var(--dark-bg);
+}
+
+.find-us .contact-content {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 50px;
+    text-align: left;
+    margin-bottom: 50px;
+}
+
+.find-us .info-section {
+    flex: 1;
+    max-width: 600px;
+}
+
+.find-us .info-section p {
+    color: var(--medium-text);
+    margin-bottom: 25px;
+    font-size: 18px;
+}
+
+.find-us .contact-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.find-us .contact-item i {
+    color: var(--primary-red);
+    font-size: 24px;
+    margin-right: 15px;
+    width: 30px; /* Fixed width for icon alignment */
+}
+
+.find-us .contact-item p {
+    margin: 0;
+    color: var(--light-text);
+    font-size: 18px;
+}
+
+.find-us .map-section {
+    flex: 1;
+    max-width: 500px;
+    height: 350px;
+    background: url('https://www.shutterstock.com/image-photo/pizza-hut-delhi-india-circa-260nw-1529835269.jpg') no-repeat center center/cover; /* Placeholder for map */
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.find-us .contact-details-bottom {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Footer */
+.footer {
+    background-color: #000;
+    color: var(--medium-text);
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .navbar nav ul {
+        display: none; /* Hide navigation on smaller screens for simplicity */
+    }
+
+    .hero {
+        padding-left: 50px;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .hero-content {
+        max-width: 80%;
+        text-align: center;
+    }
+
+    .hero-content .underline {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .about-us .about-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-us .image-content {
+        margin-top: 30px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .carousel {
+        width: 100%;
+    }
+
+    .carousel-image {
+        width: 90%;
+        height: 350px;
+    }
+
+    .carousel .arrow {
+        font-size: 24px;
+        padding: 10px 8px;
+    }
+
+    .find-us .contact-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .find-us .map-section {
+        width: 100%;
+        max-width: 600px;
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content p:first-child {
+        font-size: 28px;
+    }
+
+    .hero-content h2 {
+        font-size: 48px;
+    }
+
+    section h2 {
+        font-size: 36px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid::before {
+        grid-column: span 1;
+        grid-row: span 1;
+        height: 300px;
+    }
+
+    .gallery-grid::after {
+        height: 200px;
+    }
+}
